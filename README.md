@@ -1,6 +1,6 @@
 # Capstone tima N: (poslovno pitanje u jednoj rečenici)
 
-> Ovo je kostur. Ispod svakog naslova stoji jedna rečenica o tome šta tu treba da piše, i čas na kom se taj deo popunjava. Kada deo popunite, obrišite red koji počinje sa `>`.
+> Ovo je ostur. Ispod svakog naslova stoji jedna rečenica o tome šta tu treba da piše, i čas na kom se taj deo popunjava. Kada deo popunite, obrišite red koji počinje sa `>`.
 >
 > README čitaju tri čitaoca: novi član tima, klijent, i vi za tri meseca. Kako se piše: [SMERNICE.md](SMERNICE.md).
 
