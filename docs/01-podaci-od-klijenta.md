@@ -11,6 +11,7 @@
 |---|---:|---|---:|---|---|
 | porudzbine (`porudzbine_<datum>.json`) | 60 | 01.01–29.02.2024. | 79.174 | Jedna porudžbina | `broj` u izvornim fajlovima (`porudzbina_id` u istraživanju) – jedinstven |
 | `proizvodi.csv` | 1 | Nije naveden | 132 | Kataloški zapis o proizvodu | `id` – nije jedinstven (126 različitih ID-eva) |
+| reklamacije (`reklamacije_<datum>.json`) | 65 | 01.01.2024 do 05.03.2024 | 11285 | Jedna reklamacija| `id` (npr. R-004351), nije jedinstven jer se reklamacije ažuriraju dodavanjem novih zapisa |
 
 ## Nalazi
 
@@ -44,6 +45,19 @@
 4. Kod četiri proizvoda (3,03% zapisa) nedostaje količina u pakovanju. Primer: ID 1114 – Testenina špagete. Ovo ograničava analizu fizičkih količina.
 
 5. Formati količina u pakovanju nisu standardizovani. Primeri: "500 g" i "500g", "6 kom" i "6kom". Potrebna je standardizacija ukoliko se ovi podaci koriste za analizu količina.
+
+### Reklamacije
+
+1. Reklamacije su datumske stavke nad kojima se vrši ažuriranje dodavanjem novih redova. Svaka reklamacija ima svoju istoriju, te se stavke sa ponavljajućim ID-jem trebaju posmatrati kroz najstariju datumsku odrednicu, jer sadrži najnovije vrednosti.
+
+2. Najviše *null* vrednosti ima kolona `resenje`, jer nije moguće da se svaka reklamacija reši odmah. Reklamacije koje se ponavljaju predstavljaju redove u kojima je došlo ažuriranja kolone `status` i/ili kolone `resenje`.
+
+3. Kolona `kategorija` ima dosta *null* vrednosti (2002), takođe postoji dosta vrednosti koje su suštinske iste, ali odvojene zbog slobode prilikom unosa (usled nepostojanja šifarnika sa tačno definisanim vrednostima). Problemi:
+    - različita velika i mala slova (kašnjenje, Kašnjenje, KAŠNJENJE ili kurir i Kurir);
+    - ASCII karakteri (oštećenje i ostecenje, kašnjenje i kasnjenje, pogrešan artikal i pogresan artikal);
+    - sinonimi (nedostaje artikal i fali artikal, kašnjenje i kasni dostava, naplata i placanje, kurir i ponašanje kurira).
+
+4. Koloni `prijavio` nedostaje struktura, odnosno šta se tačno upisuje u nju. Po postojećim podacima, moguće je utvrditi da je potrebno ime i prezime onog ko podnosi reklamaciju i kontakt, međutim mnogi redovi ne sadrže ime i prezime podnosioca reklamacije.
 
 ## Veze
 
@@ -104,7 +118,9 @@ Razlog zbog kojeg 2.548 porudžbina nema odgovarajuću dostavu nije utvrđen ana
 | 7 | Da li je razlog za manji broj porudžbina (pored potencijalno slabijeg poručivanja tokom praznika za određene datume) neki problem u prikupljanju podataka? | Bez odgovora | Podaci se koriste takvi kakvi jesu. |
 | 8 | Da li se trenutak prodaje beleži kada je roba poručena ili kada je isporučena | Bez odgovora | Koristiće se trenutak poručivanja (kada je primljena porudžbina). |
 | 9 | Koja doba dana su relevantna za analizu prodaje | Bez odgovora | Ukoliko se ne dobije odgovor klijenta, kasnije će se odlučiti u timu. |
-
+|10 | Da li je u redu da 21,09% reklamacija (2.380 od 11.285) nema vezu sa porudžbinom, i da li te reklamacije treba da ostanu u analizi? | Operater ga nije uneo. Nekad ga je upisao u tekst. Ostale ne umemo da povežemo. | Pokušaćemo izvući podatke iz kolone `tekst`, a ostale u će rešiti tim dogovorom.
+| 11 | Zašto se ID reklamacije ponavlja? | Svaki put kad operater nešto promeni, izvoz napravi nov red. Važi poslednji | Koristimo najnoviji datumski unet zapis reklamacije |
+| 12 | Zašto kategorije reklamacija nisu standardizovane odnosno zašto nema šifarnika? | Bez odgovora | Pokušaćemo napraviti šifarnik i izvršiti klasifikaciju na osnovu uočene greške, a null vrednosti ćemo odlučiti u timu. 
 
 ## Otvorena pitanja
 
