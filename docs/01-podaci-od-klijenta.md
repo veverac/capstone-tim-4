@@ -16,7 +16,7 @@
 
 > Najmanje dva nalaza po izvoru: sve što utiče na to kako će tabele izgledati, sa brojem i jednim primerom.
 
-### Proizvodi
+### Porudžbine
 
 1. Izvor predstavljaju nested json fajlovi za svaki dan koji se moraju izravnati za prenošenje u tabele (npr. "stavke": [{"sifra": "BK-1102", "naziv": "Flips kikiriki", "kol": 9, "cena": 159.99}, {"sifra": "BK-1157", "naziv": "Dezodorans", "kol": 4, "cena": 399.99}, {"sifra": "BK-1017", "naziv": "Maslac", "kol": 6, "cena": 399.99}, {"sifra": "BK-1101", "naziv": "Čips slani", "kol": 2, "cena": 199.99}, {"sifra": "BK-1098", "naziv": "Čokolada sa lešnikom", "kol": 4, "cena": 399.99}, {"sifra": "BK-1084", "naziv": "Vino belo", "kol": 2, "cena": 799.99}, {"sifra": "BK-1013", "naziv": "Sir gauda", "kol": 6, "cena": 389.99}, {"sifra": "BK-1170", "naziv": "Posip za mačke", "kol": 2, "cena": 699.99}, {"sifra": "BK-1109", "naziv": "So morska", "kol": 1, "cena": 49.99}] )
 
@@ -102,6 +102,8 @@ Razlog zbog kojeg 2.548 porudžbina nema odgovarajuću dostavu nije utvrđen ana
 | 5 | Na koji datum se odnosi dostavljeni katalog, s obzirom na to da imamo jedan fajl `proizvodi.csv` bez naznačenog perioda važenja? | Bez odgovora | Utvrditi period važenja kataloga i dostupnost istorijskih verzija. |
 | 6 | Da li postoji razlika u podacima primljenim iz sistema KorpaShop 3.2 i 3.3? Primećeno: kolicina: kol i telefon: tel | Iako je sistem promenjen u februaru, očekuje se da nema razlike u izvozu. | Podaci se koriste takvi kakvi jesu, sa izjednačavanjem u refined. |
 | 7 | Da li je razlog za manji broj porudžbina (pored potencijalno slabijeg poručivanja tokom praznika za određene datume) neki problem u prikupljanju podataka? | Bez odgovora | Podaci se koriste takvi kakvi jesu. |
+| 8 | Da li se trenutak prodaje beleži kada je roba poručena ili kada je isporučena | Bez odgovora | Koristiće se trenutak poručivanja (kada je primljena porudžbina). |
+| 9 | Koja doba dana su relevantna za analizu prodaje | Bez odgovora | Ukoliko se ne dobije odgovor klijenta, kasnije će se odlučiti u timu. |
 
 
 ## Otvorena pitanja
