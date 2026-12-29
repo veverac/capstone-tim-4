@@ -6,9 +6,27 @@
 
 > Poslovno pitanje u jednoj rečenici, i tri upita koja će izveštaj postavljati.
 
+Poslovno pitanje na koje ova baza odgovara je:
+   
+    ŠTA SE PRODAJE GDE I KADA?
+    Promet po tipu proizvoda, gradu i dobu dana
+
+Za taj cilj potrebno je naći:
+- promet po tipu proizvoda (količine, iznosi)
+- promet po gradu
+- promet u vremenu (dan, doba dana)
+
+
 ## Entiteti
 
 > Koje „stvari" postoje u podacima a potrebne su za odgovor; za svaku šta je jedan red, po čemu se prepoznaje i iz kog izvora dolazi.
+
+1. Proizvodi - osnova za praćenje prometa, jedan proizvod se prepoznaje po šifri, odnosno id-u koji je dostupan i u porudžbinama i u katalogu. Proizvod ima: šifru, naziv, tip, a kroz porudžbine mu se dodaje i količina za porudžbinu i cena koja nije dostupna u katalogu proizvoda. 
+
+2. Grad (region) - kategorija vezana za dostave, prepoznaje se samo po imenu.
+
+3. Vreme: dan i doba dana - kategorija i porudžbine i dostave. Pitanje za biznis je kada se smatra da se izvršava prodaja - da li je u pitanju trenutak porudžbine ili dostave?
+
 
 ## Tabele po slojevima
 
@@ -16,7 +34,17 @@
 
 | Sloj | Tabela | Jedan red je | Ključ | Nastaje iz |
 |---|---|---|---|---|
-| | | | | |
+| raw | porudzbine | jedna porudžbina | broj | fajlovi porudzbine |
+| raw | stavle | jedna stavka sa porudžbine | broj | fajlovi porudzbine |
+| raw | proizvodi | jedan proizvod | sifra | fajl proizvodi |
+| raw | dostave | jedna dostava | id | fajlovi dostave |
+| raw | zone_dostave | jedna zona dostave | id | fajl zone_dostave |
+| refined | proizvodi_po_porudzbini | jedna stavka sa porudžbine, odnosno jedan proizvod sa količinom i cenom, uz podataka gradu i vremenu dostave | sifra | porudzbine, stavke, proizvodi, dostave, zone_dostave |
+| refined | doba_dana | doba dana - sifarnik | nezavisno |
+| modeled | promet_po_tipu_proizvoda | jedan tip proizvoda: ukupna količina i ukupna vrednost prodatih proizvoda jednog tipa (bez popusta)| sifra | proizvodi_po_porudzbini |
+| modeled | promet_po_gradu | jedan grad: ukupna vrednost prodatih proizvoda (bez popusta)| id | proizvodi_po_porudzbini |
+| modeled | promet_po_dobu_dana | doba dana: ukupna vrednost prodatih proizvoda (bez popusta)| sifra | proizvodi_po_porudzbini |
+
 
 ## Veze
 
@@ -25,6 +53,8 @@
 ## Lični podaci
 
 > Koje kolone sadrže ime, telefon ili mejl, u kom sloju se zaustavljaju, i ko sme da ih vidi.
+
+Porudžbine sadrže lične podatke kupaca, samo u raw sloju, ne prenose se dalje.
 
 ## Odluke
 
