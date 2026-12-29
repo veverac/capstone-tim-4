@@ -8,7 +8,7 @@
 
 | Izvor | Fajlova | Period | Redova | Jedan red je | Ključ, i da li je jedinstven |
 |---|---|---|---|---|---|
-| | | | | | |
+| Porudžbine | 60 | 01.01 - 29.02.2024.| 79.174 | jedna porudžbina | broj u izvornim fajlovima (porudzbina_id), jedinstven je|
 
 ## Nalazi
 
@@ -24,7 +24,9 @@
 
 | # | Pitanje | Odgovor klijenta | Šta zbog toga radimo |
 |---|---|---|---|
-| | | | |
+| 1. | Da li postoji razlika u podacima primljenim iz sistema KorpaShop 3.2 i 3.3?| | |
+| 2. | Da li je razlog za manji broj porudžbina 16.2. praznik, ili je postojao neki problem u prikupljanju podataka? |---|---|
+ 
 
 ## Otvorena pitanja
 
