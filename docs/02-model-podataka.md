@@ -67,3 +67,11 @@ Porudžbine sadrže lične podatke kupaca, samo u raw sloju, ne prenose se dalje
 - **Odluka:**
 - **Druga mogućnost:**
 - **Posledice:**
+
+### Odluka 1: Za punjenje sloja raw zadržavamo zamenu po opsegu datuma
+
+- **Datum i status:** 02.01.2027, važi
+- **Kontekst:** Fajlovi `dostave_*.csv` stižu po danu/opsegu iz Volume-a, a u budućnosti se očekuju i naknadne ispravke starijih dana.
+- **Odluka:** Punimo tabele sloja raw sa `INSERT INTO ... REPLACE WHERE` po `datum_fajla` za traženi opseg.
+- **Druga mogućnost:** `MERGE INTO` po ključu dostave. Izbegava prepisivanje celog dana kod sitnih ispravki, ali je skuplji, složeniji za održavanje i manje pogodan za verno čuvanje sirovog priliva po fajlovima.
+- **Posledice:** Ponovno učitavanje celog dana ostaje jednostavno i atomsko, ali parcijalne ispravke bez kompletnog fajla za taj dan zahtevaju poseban dogovor ili novu odluku (npr. prelazak na `MERGE` u `refined` sloju ).
