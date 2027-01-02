@@ -29,6 +29,38 @@
 ## Šta tok radi kada nešto nije kako treba
 
 > Odgovori na pitanja iz vežbi: opseg bez fajlova, ispravljen fajl, greška koja je prolazna i ona koja nije. (Časovi 41 i 42)
+### RAW sloj – Dostave
+
+**1. Šta se dešava kada za zadati period ne postoji fajl?**
+
+Ako za zadati period ne postoji izvorni fajl, ne učitavaju se novi podaci.
+
+Testirano je učitavanje za 2024-03-10, kada nije postojao odgovarajući fajl. Broj redova u tabeli raw.zone_dostave ostao je nepromenjen (6.861).
+
+Ovakvo ponašanje je prihvatljivo ako za taj datum prethodno nisu postojali podaci. Međutim, ako su podaci već bili učitani, REPLACE WHERE može da ih ukloni.
+
+Zbog toga je preporučljivo proveriti postojanje izvornog
+fajla pre zamene podataka.
+
+**2. Šta radimo ako klijent pošalje ispravljen fajl za 5. januar?**
+
+Ponovo pokrećemo SQL fajl sa parametrima:
+- datum_od = 2024-01-05
+- datum_do = 2024-01-05
+
+Naredba REPLACE WHERE zamenjuje postojeće podatke za
+taj datum novim podacima iz ispravljenog fajla.
+
+Na taj način sprečava se dupliranje podataka.
+
+**Rezultati testiranja:**
+
+| Test | Broj redova |
+|---|---:|
+| Prvo učitavanje 05.01.2024. | 3.798 |
+| Ponovno učitavanje 05.01.2024. | 3.798 |
+| Nakon učitavanja 06.01.2024. | 6.861 |
+| Učitavanje 10.03.2024. bez fajla | 6.861 |
 
 ## Nadoknada
 
